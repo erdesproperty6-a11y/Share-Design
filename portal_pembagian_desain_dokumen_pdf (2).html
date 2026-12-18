@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Metadata viewport untuk tata letak responsif di berbagai ukuran layar -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pembagian Desain &amp; Dokumen PDF</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi Tailwind CSS untuk keluarga font Inter dan tema warna modern
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header Navigasi Utama -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Ikon logo berbasis SVG -->
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Portal Pembagian Desain &amp; Dokumen PDF</h1>
+          <p class="text-xs text-slate-500 hidden sm:block truncate">Pembagian tugas desain &amp; brief PDF per anggota, badge Baru, dan rekap bulanan</p>
+        </div>
+      </div>
+
+      <!-- Pintasan navigasi bagian -->
+      <nav class="flex items-center gap-2 sm:gap-3 shrink-0" aria-label="Navigasi bagian">
+        <a href="#bagian-pembagian-desain" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          Tugas &amp; Rekap
+        </a>
+        <a href="#bagian-riwayat" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          Riwayat
+        </a>
+        <a href="#bagian-unggah-pdf" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm">
+          Unggah PDF
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner Notifikasi / Toast (menggantikan alert bawaan browser) -->
+  <div id="notifikasi-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 1: PEMBAGIAN DESAIN ANGGOTA, REKAP BULANAN & TABEL TUGAS     -->
+    <!-- ===================================================================== -->
+    <section id="bagian-pembagian-desain" aria-labelledby="judul-pembagian-desain" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 mb-2">
+            Bagian 1 • Pembagian Tugas Desain &amp; Rekap Bulanan
+          </span>
+          <h2 id="judul-pembagian-desain" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Inputan Data Pembagian Desain Per Anggota
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Kelola inputan tugas desain untuk setiap anggota, tambah anggota baru bila diperlukan, pantau target estimasi waktu &amp; tanggal selesai, jumlah desain masuk per bulan serta indikator <strong>Baru</strong>, dan lihat riwayat setiap perubahan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            id="btn-toggle-form-anggota"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+            </svg>
+            + Tambah Anggota Baru
+          </button>
+
+          <button
+            type="button"
+            id="btn-toggle-form-desain"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Input Data Pembagian Desain Baru
+          </button>
+
+          <button
+            type="button"
+            id="btn-reset-filter"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition shadow-sm"
+          >
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Admin: Tambah Anggota Baru -->
+      <div id="panel-tambah-anggota" class="hidden bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Tambah Anggota Baru (Admin)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Anggota baru akan langsung tersedia di kartu rekap bulanan, tab filter, pilihan input tugas desain, dan daftar unggah PDF.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-tutup-form-anggota"
+            aria-label="Tutup form tambah anggota"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-tambah-anggota" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <div>
+            <label for="input-nama-anggota-baru" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Anggota <span class="text-rose-600">*</span></label>
+            <input
+              type="text"
+              id="input-nama-anggota-baru"
+              required
+              placeholder="Contoh: Nadia Safitri"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="input-peran-anggota-baru" class="block text-xs font-semibold text-slate-700 mb-1.5">Spesialisasi / Peran Desain</label>
+            <input
+              type="text"
+              id="input-peran-anggota-baru"
+              placeholder="Contoh: Ilustrator & Motion Graphic • Konten Kreatif"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+            />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-batal-form-anggota"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm"
+            >
+              Simpan Anggota
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Form 'Input Data Pembagian Desain Baru' -->
+      <div id="panel-tambah-desain" class="hidden bg-white rounded-2xl border border-blue-200 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Input Data Pembagian Desain Baru</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Cantumkan <span class="font-semibold text-slate-700">Target Estimasi Selesai</span> untuk anggota penerima. Entri baru otomatis ditandai <span class="font-semibold text-blue-700">Baru</span> dan status dihitung otomatis saat <span class="font-semibold text-slate-700">Tanggal Selesai Dibuat</span> diisi.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-tutup-form-desain"
+            aria-label="Tutup form input pembagian desain"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-tambah-desain" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+          <div class="lg:col-span-1">
+            <label for="input-anggota-desain" class="block text-xs font-semibold text-slate-700 mb-1.5">Anggota Penerima</label>
+            <select
+              id="input-anggota-desain"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <!-- Diisi dinamis oleh JavaScript -->
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label for="input-judul-desain" class="block text-xs font-semibold text-slate-700 mb-1.5">Judul / Nama Tugas Desain</label>
+            <input
+              type="text"
+              id="input-judul-desain"
+              required
+              placeholder="Contoh: Redesign Halaman Checkout Aplikasi Mobile"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="input-kategori-desain" class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Desain</label>
+            <select
+              id="input-kategori-desain"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <option value="UI/UX">UI/UX</option>
+              <option value="Banner & Sosmed">Banner &amp; Sosmed</option>
+              <option value="Kemasan & Cetak">Kemasan &amp; Cetak</option>
+              <option value="Identitas Brand">Identitas Brand</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-bulan-desain" class="block text-xs font-semibold text-slate-700 mb-1.5">Bulan Masuk</label>
+            <select
+              id="input-bulan-desain"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <option value="2026-10">Oktober 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-12" selected>Desember 2026</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-target-estimasi" class="block text-xs font-semibold text-slate-700 mb-1.5">Target Estimasi Selesai <span class="text-rose-600">*</span></label>
+            <input
+              type="datetime-local"
+              id="input-target-estimasi"
+              required
+              value="2026-12-20T17:00"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="input-tanggal-selesai-form" class="block text-xs font-semibold text-slate-700 mb-1.5">Tanggal Selesai (Opsional)</label>
+            <input
+              type="datetime-local"
+              id="input-tanggal-selesai-form"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label for="input-status-otomatis-preview" class="block text-xs font-semibold text-slate-700 mb-1.5">Pratinjau Status Otomatis</label>
+            <input
+              type="text"
+              id="input-status-otomatis-preview"
+              readonly
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 cursor-not-allowed"
+            />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label for="input-catatan-desain" class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan / Output Desain</label>
+            <input
+              type="text"
+              id="input-catatan-desain"
+              placeholder="Contoh: Format Figma + export PNG 2x"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              id="btn-batal-form-desain"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm"
+            >
+              Simpan Tugas Desain
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Panel Ringkasan Dinamis Untuk Seluruh Anggota (Jumlah Desain Masuk Per Bulan & Item Baru) -->
+      <div id="grid-kartu-anggota" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <!-- Kartu Ringkasan Metrik Utama (Terhubung ke Filter Aktif) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Metrik 1: Jumlah Desain Ditampilkan -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tugas Desain Tampil</span>
+            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+            </span>
+          </div>
+          <div id="metrik-total-desain" class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">0</div>
+          <p class="mt-1.5 text-xs text-slate-500">
+            Dari total <span id="metrik-semua-desain" class="font-semibold text-slate-700">0</span> tugas desain terdaftar
+          </p>
+        </div>
+
+        <!-- Metrik 2: Item Desain Bertanda Baru -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Desain Bertanda "Baru"</span>
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </span>
+          </div>
+          <div id="metrik-desain-baru" class="mt-3 text-2xl sm:text-3xl font-bold text-emerald-700">0</div>
+          <p id="metrik-ket-baru" class="mt-1.5 text-xs text-slate-500">Tugas desain baru pada filter aktif</p>
+        </div>
+
+        <!-- Metrik 3: Desain Selesai vs Melewati Estimasi -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Selesai vs Melewati Est.</span>
+            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div id="metrik-desain-selesai" class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">0 Selesai</div>
+          <p id="metrik-rincian-estimasi" class="mt-1.5 text-xs text-slate-500">0 Melewati Estimasi • 0 Berjalan</p>
+        </div>
+
+        <!-- Metrik 4: Dokumen PDF Brief & Referensi -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">File PDF Brief/Revisi</span>
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </span>
+          </div>
+          <div id="metrik-jumlah-pdf" class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">0</div>
+          <p id="metrik-ukuran-pdf" class="mt-1.5 text-xs text-slate-500">Total ukuran: 0 KB</p>
+        </div>
+      </div>
+
+      <!-- Panel Pencarian, Tab Anggota & Tabel Pembagian Desain -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- Bilah Tab Anggota Dinamis -->
+        <div id="tablist-anggota" class="px-4 sm:px-5 pt-4 border-b border-slate-200 bg-white flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter tugas desain berdasarkan anggota">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+
+        <!-- Toolbar Pencarian dan Filter -->
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/60 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <!-- Input Pencarian -->
+          <div class="relative flex-1 max-w-md">
+            <label for="input-pencarian" class="sr-only">Cari tugas desain berdasarkan kode, judul, anggota, atau catatan</label>
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="search"
+              id="input-pencarian"
+              placeholder="Cari kode, judul desain, anggota, atau catatan..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+            />
+          </div>
+
+          <!-- Dropdown Filter Bulan, Kategori & Status -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label for="filter-bulan" class="text-xs font-medium text-slate-600 whitespace-nowrap">Bulan:</label>
+              <select
+                id="filter-bulan"
+                class="w-full sm:w-auto px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              >
+                <option value="ALL">Semua Bulan</option>
+                <option value="2026-10">Oktober 2026</option>
+                <option value="2026-11">November 2026</option>
+                <option value="2026-12">Desember 2026</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="filter-kategori" class="text-xs font-medium text-slate-600 whitespace-nowrap">Jenis Desain:</label>
+              <select
+                id="filter-kategori"
+                class="w-full sm:w-auto px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              >
+                <option value="ALL">Semua Jenis</option>
+                <option value="UI/UX">UI/UX</option>
+                <option value="Banner & Sosmed">Banner &amp; Sosmed</option>
+                <option value="Kemasan & Cetak">Kemasan &amp; Cetak</option>
+                <option value="Identitas Brand">Identitas Brand</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="filter-status" class="text-xs font-medium text-slate-600 whitespace-nowrap">Keterangan Status:</label>
+              <select
+                id="filter-status"
+                class="w-full sm:w-auto px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              >
+                <option value="ALL">Semua Status</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Melewati Estimasi">Melewati Estimasi</option>
+                <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+                <option value="Terlambat (Belum Selesai)">Terlambat (Belum Selesai)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Pembagian Desain Responsif -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left">
+            <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 text-center whitespace-nowrap">Ceklis Selesai</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Kode</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Anggota Penerima</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Judul Tugas Desain</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Jenis &amp; Bulan</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Target Estimasi Selesai</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Tanggal Selesai Dibuat</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Keterangan Status &amp; Alasan</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5">Catatan &amp; Output</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 text-center whitespace-nowrap">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-desain" class="divide-y divide-slate-100 text-sm text-slate-700 bg-white">
+              <!-- Baris tabel dirender secara dinamis oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Keadaan Kosong Saat Filter Tidak Menemukan Tugas Desain -->
+        <div id="state-desain-kosong" class="hidden py-12 px-4 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">Tidak ada tugas desain yang cocok dengan filter</p>
+          <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau atur ulang filter anggota, bulan, jenis desain, dan status.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 2: UNGGAH FILE PDF (BRIEF DESAIN, REFERENSI, REVISI) PER ANGGOTA -->
+    <!-- ===================================================================== -->
+    <section id="bagian-unggah-pdf" aria-labelledby="judul-unggah-pdf" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+            Bagian 2 • Unggah File PDF Brief, Referensi &amp; Revisi
+          </span>
+          <h2 id="judul-unggah-pdf" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Unggah &amp; Kelola Berkas PDF Desain Per Anggota
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Unggah brief desain, referensi layout, atau catatan revisi berformat <span class="font-semibold text-slate-800">.pdf</span> (maksimal 15 MB per file) langsung ke anggota yang dipilih. Berkas baru akan diberi badge <span class="font-semibold text-blue-700">Baru</span>.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btn-hapus-semua-pdf"
+          class="self-start sm:self-auto hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+          Hapus Semua PDF
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Kolom Kiri: Pemilih Anggota Tujuan + Area Drag-and-Drop PDF -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <label for="select-anggota-pdf" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              Anggota Penerima Berkas PDF
+            </label>
+            <select
+              id="select-anggota-pdf"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+            >
+              <!-- Diisi dinamis oleh JavaScript -->
+            </select>
+          </div>
+
+          <div
+            id="dropzone-pdf"
+            tabindex="0"
+            role="button"
+            aria-label="Area unggah berkas PDF desain. Klik untuk memilih berkas atau seret berkas PDF ke sini."
+            class="group relative border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/70 hover:bg-blue-50/40 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <!-- Input file tersembunyi khusus .pdf -->
+            <input
+              type="file"
+              id="input-file-pdf"
+              accept=".pdf,application/pdf"
+              multiple
+              class="sr-only"
+            />
+
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 group-hover:scale-105 transition-transform flex items-center justify-center mx-auto mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-800">
+              Seret &amp; lepas file PDF brief / referensi di sini
+            </p>
+            <p class="text-xs text-slate-500 mt-1">
+              Target unggahan: <span id="label-target-pdf" class="font-semibold text-blue-700">Rani Kusuma</span>
+            </p>
+
+            <div class="mt-5">
+              <button
+                type="button"
+                id="btn-pilih-pdf"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] transition shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Pilih File PDF
+              </button>
+            </div>
+
+            <p class="mt-4 text-[11px] text-slate-400">
+              Format diizinkan: <span class="font-medium text-slate-600">.PDF</span> • Ukuran maks: <span class="font-medium text-slate-600">15 MB</span> / file
+            </p>
+          </div>
+
+          <!-- Pesan Validasi Inline -->
+          <div id="pesan-validasi-pdf" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm text-rose-700" role="alert"></div>
+
+          <!-- Catatan Penyimpanan Sesi -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+            <p>
+              Berkas PDF disimpan sementara di memori sesi per anggota. Anda dapat meninjau brief/layout di modal pratinjau, membuka di tab baru, mengunduh ulang, atau menghapusnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Daftar Berkas PDF Terpisah Untuk 2 Anggota -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-slate-900">Daftar Berkas PDF Desain Per Anggota</h3>
+              <p class="text-xs text-slate-500">Terpisah otomatis untuk setiap anggota yang terdaftar</p>
+            </div>
+            <span id="badge-jumlah-pdf" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              0 Berkas
+            </span>
+          </div>
+
+          <div id="container-daftar-pdf-anggota" class="divide-y divide-slate-200">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 3: RIWAYAT PERUBAHAN (HISTORY LOG)                             -->
+    <!-- ===================================================================== -->
+    <section id="bagian-riwayat" aria-labelledby="judul-riwayat" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 mb-2">
+            Bagian 3 • Log Aktivitas &amp; Riwayat
+          </span>
+          <h2 id="judul-riwayat" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Riwayat Perubahan Sistem
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Mencatat setiap penambahan anggota, pembagian tugas desain baru, perubahan ceklis selesai, tanggal selesai, alasan keterlambatan, serta unggah/hapus berkas PDF.
+          </p>
+        </div>
+
+        <span class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          Riwayat Terkunci &amp; Tersimpan
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-slate-900">Aktivitas Terbaru</h3>
+          <span id="badge-jumlah-riwayat" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">0 Log</span>
+        </div>
+
+        <div id="state-riwayat-kosong" class="hidden py-10 px-4 text-center text-xs text-slate-500">
+          Belum ada riwayat perubahan yang tercatat pada sesi ini.
+        </div>
+
+        <ul id="daftar-riwayat" class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Portal Pembagian Desain &amp; Dokumen PDF • Penyimpanan sementara di memori sesi browser</p>
+      <p>Validasi format khusus <span class="font-semibold text-slate-700">.PDF</span></p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PRATINJAU DOKUMEN PDF (IFRAME + TAB BARU + UNDUH)              -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-pratinjau-pdf"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-pdf-judul"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div class="min-w-0">
+          <h3 id="modal-pdf-judul" class="text-sm sm:text-base font-bold text-slate-900 truncate">Pratinjau Dokumen PDF</h3>
+          <p id="modal-pdf-meta" class="text-xs text-slate-500 truncate"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="modal-btn-tab-baru"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+            <span class="hidden sm:inline">Tab Baru</span>
+          </a>
+
+          <a
+            id="modal-btn-unduh"
+            href="#"
+            download
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span class="hidden sm:inline">Unduh</span>
+          </a>
+
+          <button
+            type="button"
+            id="modal-btn-tutup"
+            aria-label="Tutup modal pratinjau"
+            class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Isi Modal: Pratinjau PDF via Iframe -->
+      <div class="flex-1 bg-slate-100">
+        <iframe id="iframe-pratinjau-pdf" title="Pratinjau Dokumen PDF" class="w-full h-full border-0" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL EDIT NAMA & PERAN ANGGOTA                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-edit-anggota"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-edit-anggota-judul"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div>
+          <h3 id="modal-edit-anggota-judul" class="text-sm sm:text-base font-bold text-slate-900">Ubah Nama &amp; Peran Anggota</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Tugas desain &amp; file PDF milik anggota ini akan ikut menyesuaikan.</p>
+        </div>
+        <button
+          type="button"
+          id="btn-tutup-modal-edit-anggota"
+          aria-label="Tutup modal edit anggota"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-edit-anggota" class="p-5 space-y-4">
+        <input type="hidden" id="edit-anggota-nama-lama" />
+        <div>
+          <label for="edit-anggota-nama-baru" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Anggota <span class="text-rose-600">*</span></label>
+          <input
+            type="text"
+            id="edit-anggota-nama-baru"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+          />
+        </div>
+
+        <div>
+          <label for="edit-anggota-peran-baru" class="block text-xs font-semibold text-slate-700 mb-1.5">Spesialisasi / Peran Desain</label>
+          <input
+            type="text"
+            id="edit-anggota-peran-baru"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="btn-batal-edit-anggota"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logika Aplikasi JavaScript -->
+  <script>
+    (() => {
+      // Batas ukuran maksimal file PDF (15 MB)
+      const MAX_PDF_BYTES = 15 * 1024 * 1024;
+
+      // Daftar bulan yang ditampilkan di rekap bulanan
+      const DAFTAR_BULAN = [
+        { kode: '2026-10', label: 'Oktober 2026', singkat: 'Okt 2026' },
+        { kode: '2026-11', label: 'November 2026', singkat: 'Nov 2026' },
+        { kode: '2026-12', label: 'Desember 2026', singkat: 'Des 2026' },
+      ];
+
+      // Data awal pembagian tugas desain untuk 2 anggota
+      const initialDesignTasks = [
+        {
+          id: 'DSN-101',
+          anggota: 'Rani Kusuma',
+          judul: 'UI/UX Halaman Beranda & Katalog Produk',
+          kategori: 'UI/UX',
+          bulan: '2026-10',
+          targetEstimasi: '2026-10-25T17:00',
+          tanggalSelesai: '2026-10-25T15:30',
+          catatan: 'Figma desktop & mobile responsive',
+          isBaru: false,
+          isSelesaiCeklis: true,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-102',
+          anggota: 'Rani Kusuma',
+          judul: 'Banner Promo Akhir Tahun Instagram Carousel',
+          kategori: 'Banner & Sosmed',
+          bulan: '2026-11',
+          targetEstimasi: '2026-11-28T16:00',
+          tanggalSelesai: '2026-11-29T10:00',
+          catatan: '7 slide ukuran 1080x1350 px',
+          isBaru: false,
+          isSelesaiCeklis: true,
+          alasanTerlambat: 'Menunggu revisi copywriting dari tim marketing',
+        },
+        {
+          id: 'DSN-103',
+          anggota: 'Rani Kusuma',
+          judul: 'Redesign Halaman Checkout Aplikasi Mobile',
+          kategori: 'UI/UX',
+          bulan: '2026-12',
+          targetEstimasi: '2026-12-20T17:00',
+          tanggalSelesai: '',
+          catatan: 'Fokus alur pembayaran QRIS & e-wallet',
+          isBaru: true,
+          isSelesaiCeklis: false,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-104',
+          anggota: 'Rani Kusuma',
+          judul: 'Story Ads Flash Sale Desember',
+          kategori: 'Banner & Sosmed',
+          bulan: '2026-12',
+          targetEstimasi: '2026-12-15T12:00',
+          tanggalSelesai: '',
+          catatan: 'Ukuran 1080x1920 px format PNG & MP4',
+          isBaru: true,
+          isSelesaiCeklis: false,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-201',
+          anggota: 'Dimas Pratama',
+          judul: 'Desain Kemasan Box Hampers Spesial',
+          kategori: 'Kemasan & Cetak',
+          bulan: '2026-10',
+          targetEstimasi: '2026-10-22T17:00',
+          tanggalSelesai: '2026-10-22T16:00',
+          catatan: 'Siap cetak CMYK + garis die-cut',
+          isBaru: false,
+          isSelesaiCeklis: true,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-202',
+          anggota: 'Dimas Pratama',
+          judul: 'Pembaruan Brand Guideline & Tipografi',
+          kategori: 'Identitas Brand',
+          bulan: '2026-11',
+          targetEstimasi: '2026-11-26T17:00',
+          tanggalSelesai: '2026-11-26T14:45',
+          catatan: 'Buku panduan PDF 24 halaman',
+          isBaru: false,
+          isSelesaiCeklis: true,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-203',
+          anggota: 'Dimas Pratama',
+          judul: 'Stiker Segel & Label Botol Varian Baru',
+          kategori: 'Kemasan & Cetak',
+          bulan: '2026-12',
+          targetEstimasi: '2026-12-19T17:00',
+          tanggalSelesai: '',
+          catatan: '3 varian rasa, ukuran 6x10 cm',
+          isBaru: true,
+          isSelesaiCeklis: false,
+          alasanTerlambat: '',
+        },
+        {
+          id: 'DSN-204',
+          anggota: 'Dimas Pratama',
+          judul: 'Kartu Nama & Kop Surat Perusahaan 2027',
+          kategori: 'Identitas Brand',
+          bulan: '2026-12',
+          targetEstimasi: '2026-12-14T15:00',
+          tanggalSelesai: '',
+          catatan: 'Export PDF print-ready bleed 3mm',
+          isBaru: true,
+          isSelesaiCeklis: false,
+          alasanTerlambat: '',
+        },
+      ];
+
+      // Mengubah kode bulan (YYYY-MM) menjadi label Indonesia
+      function formatLabelBulan(kodeBulan) {
+        const ketemu = DAFTAR_BULAN.find((b) => b.kode === kodeBulan);
+        return ketemu ? ketemu.label : kodeBulan;
+      }
+
+      // Membuat HTML tombol filter cepat jumlah desain masuk per bulan
+      function buatHtmlRekapBulan(perBulan, pillTheme) {
+        return perBulan
+          .map((b) => {
+            const aktif = state.filterBulan === b.kode;
+            const styleAktif = aktif
+              ? `bg-${pillTheme}-600 text-white border-${pillTheme}-600 shadow-xs`
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+            const subAktif = aktif ? 'text-white/80' : 'text-slate-500';
+            return `
+              <button
+                type="button"
+                data-filter-bulan-cepat="${escapeHtml(b.kode)}"
+                class="btn-bulan-cepat rounded-xl border px-3 py-2 text-left transition ${styleAktif}"
+              >
+                <p class="text-[11px] font-medium ${subAktif}">${escapeHtml(b.singkat)}</p>
+                <p class="text-sm font-bold mt-0.5">${b.jumlah} Desain</p>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      // Daftar warna tema bergilir untuk anggota baru yang ditambahkan admin
+      const WARNA_TEMA_LIST = [
+        { bg: 'bg-blue-600', badge: 'bg-blue-100 text-blue-700 border-blue-200', text: 'text-blue-700', dot: 'bg-blue-600', ring: 'ring-blue-500', pill: 'blue' },
+        { bg: 'bg-indigo-600', badge: 'bg-indigo-100 text-indigo-700 border-indigo-200', text: 'text-indigo-700', dot: 'bg-indigo-600', ring: 'ring-indigo-500', pill: 'indigo' },
+        { bg: 'bg-emerald-600', badge: 'bg-emerald-100 text-emerald-700 border-emerald-200', text: 'text-emerald-700', dot: 'bg-emerald-600', ring: 'ring-emerald-500', pill: 'emerald' },
+        { bg: 'bg-violet-600', badge: 'bg-violet-100 text-violet-700 border-violet-200', text: 'text-violet-700', dot: 'bg-violet-600', ring: 'ring-violet-500', pill: 'violet' },
+        { bg: 'bg-amber-600', badge: 'bg-amber-100 text-amber-700 border-amber-200', text: 'text-amber-700', dot: 'bg-amber-600', ring: 'ring-amber-500', pill: 'amber' },
+      ];
+
+      // Daftar anggota awal (admin dapat menambahkan anggota baru secara dinamis)
+      const initialMembers = [
+        {
+          nama: 'Rani Kusuma',
+          peran: 'Spesialis UI/UX & Banner Sosmed • Kampanye Digital',
+          temaIndex: 0,
+        },
+        {
+          nama: 'Dimas Pratama',
+          peran: 'Spesialis Kemasan & Cetak + Identitas Brand • Produksi Fisik',
+          temaIndex: 1,
+        },
+      ];
+
+      // State aplikasi di memori sesi
+      const state = {
+        members: [...initialMembers],
+        designTasks: [...initialDesignTasks],
+        historyLogs: [
+          {
+            id: 'LOG-INIT',
+            waktu: formatTanggalUnggah(new Date()),
+            aksi: 'Inisialisasi Sistem',
+            detail: 'Portal dimulai dengan 2 anggota (Rani Kusuma, Dimas Pratama) dan 8 tugas desain awal.',
+            tipe: 'info',
+          },
+        ],
+        filterAnggota: 'ALL',
+        filterKataKunci: '',
+        filterBulan: 'ALL',
+        filterKategori: 'ALL',
+        filterStatus: 'ALL',
+        anggotaPdfTarget: 'Rani Kusuma',
+        // Setiap item PDF menyimpan: { id, anggota, nama, ukuran, tanggalUnggah, objectUrl, isBaru }
+        pdfFiles: [],
+      };
+
+      // Referensi elemen DOM
+      const dom = {
+        btnToggleFormAnggota: document.getElementById('btn-toggle-form-anggota'),
+        btnTutupFormAnggota: document.getElementById('btn-tutup-form-anggota'),
+        btnBatalFormAnggota: document.getElementById('btn-batal-form-anggota'),
+        panelTambahAnggota: document.getElementById('panel-tambah-anggota'),
+        formTambahAnggota: document.getElementById('form-tambah-anggota'),
+        inputNamaAnggotaBaru: document.getElementById('input-nama-anggota-baru'),
+        inputPeranAnggotaBaru: document.getElementById('input-peran-anggota-baru'),
+
+        btnToggleFormDesain: document.getElementById('btn-toggle-form-desain'),
+        btnTutupFormDesain: document.getElementById('btn-tutup-form-desain'),
+        btnBatalFormDesain: document.getElementById('btn-batal-form-desain'),
+        panelTambahDesain: document.getElementById('panel-tambah-desain'),
+        formTambahDesain: document.getElementById('form-tambah-desain'),
+        inputAnggotaDesain: document.getElementById('input-anggota-desain'),
+        inputJudulDesain: document.getElementById('input-judul-desain'),
+        inputKategoriDesain: document.getElementById('input-kategori-desain'),
+        inputBulanDesain: document.getElementById('input-bulan-desain'),
+        inputTargetEstimasi: document.getElementById('input-target-estimasi'),
+        inputTanggalSelesaiForm: document.getElementById('input-tanggal-selesai-form'),
+        inputStatusOtomatisPreview: document.getElementById('input-status-otomatis-preview'),
+        inputCatatanDesain: document.getElementById('input-catatan-desain'),
+        inputTandaiBaru: document.getElementById('input-tandai-baru'),
+
+        gridKartuAnggota: document.getElementById('grid-kartu-anggota'),
+        tablistAnggota: document.getElementById('tablist-anggota'),
+
+        inputPencarian: document.getElementById('input-pencarian'),
+        filterBulan: document.getElementById('filter-bulan'),
+        filterKategori: document.getElementById('filter-kategori'),
+        filterStatus: document.getElementById('filter-status'),
+        btnResetFilter: document.getElementById('btn-reset-filter'),
+        tbodyDesain: document.getElementById('tbody-desain'),
+        stateDesainKosong: document.getElementById('state-desain-kosong'),
+
+        metrikTotalDesain: document.getElementById('metrik-total-desain'),
+        metrikSemuaDesain: document.getElementById('metrik-semua-desain'),
+        metrikDesainBaru: document.getElementById('metrik-desain-baru'),
+        metrikKetBaru: document.getElementById('metrik-ket-baru'),
+        metrikDesainSelesai: document.getElementById('metrik-desain-selesai'),
+        metrikRincianEstimasi: document.getElementById('metrik-rincian-estimasi'),
+        metrikJumlahPdf: document.getElementById('metrik-jumlah-pdf'),
+        metrikUkuranPdf: document.getElementById('metrik-ukuran-pdf'),
+
+        selectAnggotaPdf: document.getElementById('select-anggota-pdf'),
+        labelTargetPdf: document.getElementById('label-target-pdf'),
+        dropzonePdf: document.getElementById('dropzone-pdf'),
+        inputFilePdf: document.getElementById('input-file-pdf'),
+        btnPilihPdf: document.getElementById('btn-pilih-pdf'),
+        btnHapusSemuaPdf: document.getElementById('btn-hapus-semua-pdf'),
+        pesanValidasiPdf: document.getElementById('pesan-validasi-pdf'),
+        containerDaftarPdfAnggota: document.getElementById('container-daftar-pdf-anggota'),
+        badgeJumlahPdf: document.getElementById('badge-jumlah-pdf'),
+
+        daftarRiwayat: document.getElementById('daftar-riwayat'),
+        stateRiwayatKosong: document.getElementById('state-riwayat-kosong'),
+        badgeJumlahRiwayat: document.getElementById('badge-jumlah-riwayat'),
+
+        modalPratinjau: document.getElementById('modal-pratinjau-pdf'),
+        modalJudul: document.getElementById('modal-pdf-judul'),
+        modalMeta: document.getElementById('modal-pdf-meta'),
+        modalBtnTabBaru: document.getElementById('modal-btn-tab-baru'),
+        modalBtnUnduh: document.getElementById('modal-btn-unduh'),
+        modalBtnTutup: document.getElementById('modal-btn-tutup'),
+        iframePratinjau: document.getElementById('iframe-pratinjau-pdf'),
+
+        modalEditAnggota: document.getElementById('modal-edit-anggota'),
+        formEditAnggota: document.getElementById('form-edit-anggota'),
+        editAnggotaNamaLama: document.getElementById('edit-anggota-nama-lama'),
+        editAnggotaNamaBaru: document.getElementById('edit-anggota-nama-baru'),
+        editAnggotaPeranBaru: document.getElementById('edit-anggota-peran-baru'),
+        btnTutupModalEditAnggota: document.getElementById('btn-tutup-modal-edit-anggota'),
+        btnBatalEditAnggota: document.getElementById('btn-batal-edit-anggota'),
+
+        notifikasiContainer: document.getElementById('notifikasi-container'),
+      };
+
+      // Utilitas membuat inisial 2 huruf dari nama anggota
+      function buatInisial(nama) {
+        const parts = String(nama || '').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'AG';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      // Utilitas mengambil tema warna anggota
+      function getTemaAnggota(namaAnggota) {
+        const idx = state.members.findIndex((m) => m.nama === namaAnggota);
+        const member = idx >= 0 ? state.members[idx] : null;
+        const temaIndex = member ? member.temaIndex % WARNA_TEMA_LIST.length : 0;
+        return WARNA_TEMA_LIST[temaIndex];
+      }
+
+      // Mencatat setiap perubahan ke dalam Riwayat Perubahan (History Log)
+      function catatRiwayat(aksi, detail, tipe = 'info') {
+        state.historyLogs.unshift({
+          id: `LOG-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          waktu: formatTanggalUnggah(new Date()),
+          aksi,
+          detail,
+          tipe,
+        });
+        renderRiwayat();
+      }
+
+      // Merender daftar riwayat perubahan
+      function renderRiwayat() {
+        const total = state.historyLogs.length;
+        dom.badgeJumlahRiwayat.textContent = `${total} Log`;
+
+        if (total === 0) {
+          dom.daftarRiwayat.innerHTML = '';
+          dom.stateRiwayatKosong.classList.remove('hidden');
+          return;
+        }
+
+        dom.stateRiwayatKosong.classList.add('hidden');
+        dom.daftarRiwayat.innerHTML = state.historyLogs
+          .map((log) => {
+            const warnaBadge = {
+              sukses: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              error: 'bg-rose-50 text-rose-700 border-rose-200',
+              peringatan: 'bg-amber-50 text-amber-700 border-amber-200',
+              info: 'bg-blue-50 text-blue-700 border-blue-200',
+            }[log.tipe] || 'bg-slate-100 text-slate-700 border-slate-200';
+
+            return `
+              <li class="px-5 py-3.5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${warnaBadge}">
+                      ${escapeHtml(log.aksi)}
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">${escapeHtml(log.waktu)}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700">${escapeHtml(log.detail)}</p>
+                </div>
+              </li>
+            `;
+          })
+          .join('');
+      }
+
+      // Menyinkronkan dropdown pilihan anggota pada form tugas desain & form unggah PDF
+      function renderDropdownAnggota() {
+        const optionsHtml = state.members
+          .map((m, idx) => `<option value="${escapeHtml(m.nama)}">Anggota ${idx + 1}: ${escapeHtml(m.nama)}</option>`)
+          .join('');
+
+        const prevDesain = dom.inputAnggotaDesain.value;
+        dom.inputAnggotaDesain.innerHTML = optionsHtml;
+        if (state.members.some((m) => m.nama === prevDesain)) {
+          dom.inputAnggotaDesain.value = prevDesain;
+        }
+
+        const prevPdf = state.anggotaPdfTarget;
+        dom.selectAnggotaPdf.innerHTML = optionsHtml;
+        if (state.members.some((m) => m.nama === prevPdf)) {
+          dom.selectAnggotaPdf.value = prevPdf;
+        } else if (state.members.length > 0) {
+          state.anggotaPdfTarget = state.members[0].nama;
+          dom.selectAnggotaPdf.value = state.anggotaPdfTarget;
+        }
+        dom.labelTargetPdf.textContent = state.anggotaPdfTarget;
+      }
+
+      // Menambahkan anggota baru oleh admin
+      function tambahAnggotaBaru(e) {
+        e.preventDefault();
+        const nama = dom.inputNamaAnggotaBaru.value.trim();
+        const peran = dom.inputPeranAnggotaBaru.value.trim() || 'Anggota Tim Desain';
+
+        if (!nama) {
+          tampilkanNotifikasi('Nama anggota wajib diisi.', 'error');
+          return;
+        }
+
+        const sudahAda = state.members.some((m) => m.nama.toLowerCase() === nama.toLowerCase());
+        if (sudahAda) {
+          tampilkanNotifikasi(`Anggota "${nama}" sudah terdaftar.`, 'error');
+          return;
+        }
+
+        state.members.push({
+          nama,
+          peran,
+          temaIndex: state.members.length,
+        });
+
+        dom.inputNamaAnggotaBaru.value = '';
+        dom.inputPeranAnggotaBaru.value = '';
+        dom.panelTambahAnggota.classList.add('hidden');
+
+        renderDropdownAnggota();
+        renderPembagianDesain();
+        renderDaftarPdf();
+
+        catatRiwayat('Tambah Anggota', `Admin menambahkan anggota baru: ${nama} (${peran}).`, 'sukses');
+        tampilkanNotifikasi(`Anggota baru "${nama}" berhasil ditambahkan.`, 'sukses');
+      }
+
+      // Membuka modal edit nama & peran anggota
+      function bukaModalEditAnggota(namaAnggota) {
+        const member = state.members.find((m) => m.nama === namaAnggota);
+        if (!member) return;
+
+        dom.editAnggotaNamaLama.value = member.nama;
+        dom.editAnggotaNamaBaru.value = member.nama;
+        dom.editAnggotaPeranBaru.value = member.peran || '';
+        dom.modalEditAnggota.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        dom.editAnggotaNamaBaru.focus();
+      }
+
+      // Menutup modal edit anggota
+      function tutupModalEditAnggota() {
+        dom.modalEditAnggota.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // Menyimpan perubahan nama & peran anggota serta menyinkronkan tugas desain dan PDF
+      function simpanEditAnggota(e) {
+        e.preventDefault();
+        const namaLama = dom.editAnggotaNamaLama.value;
+        const namaBaru = dom.editAnggotaNamaBaru.value.trim();
+        const peranBaru = dom.editAnggotaPeranBaru.value.trim() || 'Anggota Tim Desain';
+
+        if (!namaBaru) {
+          tampilkanNotifikasi('Nama anggota tidak boleh kosong.', 'error');
+          return;
+        }
+
+        const bentrok = state.members.some(
+          (m) => m.nama !== namaLama && m.nama.toLowerCase() === namaBaru.toLowerCase()
+        );
+        if (bentrok) {
+          tampilkanNotifikasi(`Nama anggota "${namaBaru}" sudah digunakan.`, 'error');
+          return;
+        }
+
+        const member = state.members.find((m) => m.nama === namaLama);
+        if (!member) return;
+
+        member.nama = namaBaru;
+        member.peran = peranBaru;
+
+        if (namaLama !== namaBaru) {
+          state.designTasks.forEach((task) => {
+            if (task.anggota === namaLama) task.anggota = namaBaru;
+          });
+          state.pdfFiles.forEach((pdf) => {
+            if (pdf.anggota === namaLama) pdf.anggota = namaBaru;
+          });
+          if (state.filterAnggota === namaLama) state.filterAnggota = namaBaru;
+          if (state.anggotaPdfTarget === namaLama) state.anggotaPdfTarget = namaBaru;
+        }
+
+        tutupModalEditAnggota();
+        renderDropdownAnggota();
+        renderPembagianDesain();
+        renderDaftarPdf();
+
+        catatRiwayat(
+          'Edit Anggota',
+          `Data anggota "${namaLama}" diubah menjadi "${namaBaru}" (${peranBaru}).`,
+          'info'
+        );
+        tampilkanNotifikasi(`Data anggota berhasil diperbarui menjadi "${namaBaru}".`, 'sukses');
+      }
+
+      // Menghapus satu data pembagian desain berdasarkan ID
+      function hapusTugasDesain(idTugas) {
+        const index = state.designTasks.findIndex((t) => t.id === idTugas);
+        if (index === -1) return;
+
+        const [dihapus] = state.designTasks.splice(index, 1);
+        renderPembagianDesain();
+        catatRiwayat(
+          'Hapus Tugas Desain',
+          `Menghapus ${dihapus.id} "${dihapus.judul}" milik ${dihapus.anggota}.`,
+          'peringatan'
+        );
+        tampilkanNotifikasi(`Tugas desain "${dihapus.judul}" telah dihapus.`, 'info');
+      }
+
+      // Mengubah string datetime-local (YYYY-MM-DDTHH:mm) menjadi timestamp ms secara aman
+      function parseDateTimeLocal(val) {
+        if (!val || typeof val !== 'string') return null;
+        const match = val.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+        if (!match) {
+          const parsed = Date.parse(val);
+          return Number.isFinite(parsed) ? parsed : null;
+        }
+        const year = Number(match[1]);
+        const month = Number(match[2]) - 1;
+        const day = Number(match[3]);
+        const hour = Number(match[4]);
+        const minute = Number(match[5]);
+        const dateObj = new Date(year, month, day, hour, minute, 0, 0);
+        const ms = dateObj.getTime();
+        return Number.isFinite(ms) ? ms : null;
+      }
+
+      // Memformat string datetime-local untuk tampilan tanggal & jam Indonesia
+      function formatTanggalWaktu(val) {
+        const ms = parseDateTimeLocal(val);
+        if (!ms) return '-';
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        }).format(new Date(ms));
+      }
+
+      // Memformat selisih durasi (dalam milidetik) menjadi keterangan jam/hari yang mudah dibaca
+      function formatSelisihDurasi(diffMs) {
+        const totalMenit = Math.max(1, Math.round(Math.abs(diffMs) / 60000));
+        const hari = Math.floor(totalMenit / (60 * 24));
+        const sisaMenitSetelahHari = totalMenit % (60 * 24);
+        const jam = Math.floor(sisaMenitSetelahHari / 60);
+        const menit = sisaMenitSetelahHari % 60;
+
+        const bagian = [];
+        if (hari > 0) bagian.push(`${hari}h`);
+        if (jam > 0) bagian.push(`${jam}j`);
+        if (menit > 0 || bagian.length === 0) bagian.push(`${menit}m`);
+        return bagian.join(' ');
+      }
+
+      // Mengubah objek Date menjadi string datetime-local (YYYY-MM-DDTHH:mm)
+      function toDateTimeLocalString(dateObj) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+      }
+
+      // Menghitung keterangan status otomatis berdasarkan ceklis selesai, "Tanggal Selesai Dibuat", dan "Target Estimasi Selesai"
+      function evaluasiStatusOtomatis(targetEstimasiStr, tanggalSelesaiStr, isSelesaiCeklis = false) {
+        const targetMs = parseDateTimeLocal(targetEstimasiStr);
+        const selesaiMs = parseDateTimeLocal(tanggalSelesaiStr);
+        const sudahLewatTarget = targetMs !== null && Date.now() > targetMs;
+
+        // Jika "Tanggal Selesai Dibuat" sudah diisi atau sudah diceklis selesai
+        if (selesaiMs !== null) {
+          if (targetMs !== null && selesaiMs > targetMs) {
+            return {
+              status: 'Melewati Estimasi',
+              detail: `Lebih ${formatSelisihDurasi(selesaiMs - targetMs)} dari target`,
+              badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+              isLewatBelumCeklis: !isSelesaiCeklis && sudahLewatTarget,
+              perluAlasan: true,
+            };
+          }
+
+          if (targetMs !== null && selesaiMs < targetMs) {
+            return {
+              status: 'Selesai',
+              detail: `Lebih cepat ${formatSelisihDurasi(targetMs - selesaiMs)} dari target`,
+              badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              isLewatBelumCeklis: false,
+              perluAlasan: false,
+            };
+          }
+
+          return {
+            status: 'Selesai',
+            detail: 'Tepat sesuai target estimasi',
+            badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            isLewatBelumCeklis: false,
+            perluAlasan: false,
+          };
+        }
+
+        // Jika belum diceklis / tanggal selesai belum diisi
+        if (sudahLewatTarget) {
+          return {
+            status: 'Terlambat (Belum Selesai)',
+            detail: `Lewat ${formatSelisihDurasi(Date.now() - targetMs)} • Belum diceklis`,
+            badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
+            isLewatBelumCeklis: true,
+            perluAlasan: true,
+          };
+        }
+
+        return {
+          status: 'Sedang Dikerjakan',
+          detail: 'Menunggu ceklis selesai',
+          badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+          isLewatBelumCeklis: false,
+          perluAlasan: false,
+        };
+      }
+
+      // Memperbarui pratinjau status otomatis di dalam form input tugas desain baru
+      function updatePreviewStatusForm() {
+        const evalResult = evaluasiStatusOtomatis(
+          dom.inputTargetEstimasi.value,
+          dom.inputTanggalSelesaiForm.value
+        );
+        dom.inputStatusOtomatisPreview.value = `${evalResult.status} (${evalResult.detail})`;
+      }
+
+      // Utilitas pemformatan ukuran berkas dalam KB / MB
+      function formatUkuranFile(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+        if (bytes < 1024 * 1024) {
+          return `${(bytes / 1024).toFixed(1)} KB`;
+        }
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      // Utilitas pemformatan tanggal dan waktu lokal Indonesia
+      function formatTanggalUnggah(dateObj) {
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        }).format(dateObj);
+      }
+
+      // Utilitas escape teks HTML untuk mencegah XSS saat merender string dinamis
+      function escapeHtml(teks) {
+        return String(teks)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Menampilkan notifikasi toast sementara di pojok kanan bawah
+      function tampilkanNotifikasi(pesan, tipe = 'info') {
+        try {
+          const warna = {
+            sukses: 'bg-emerald-900 text-white border-emerald-700',
+            error: 'bg-rose-900 text-white border-rose-700',
+            info: 'bg-slate-900 text-white border-slate-700',
+          }[tipe] || 'bg-slate-900 text-white border-slate-700';
+
+          const toast = document.createElement('div');
+          toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 ${warna}`;
+          toast.textContent = pesan;
+
+          dom.notifikasiContainer.appendChild(toast);
+
+          setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.remove(), 220);
+          }, 3200);
+        } catch (err) {
+          console.error('Gagal menampilkan notifikasi:', err);
+        }
+      }
+
+      // Menampilkan atau menyembunyikan pesan validasi di bawah area dropzone PDF
+      function setPesanValidasi(daftarPesan) {
+        if (!daftarPesan || daftarPesan.length === 0) {
+          dom.pesanValidasiPdf.classList.add('hidden');
+          dom.pesanValidasiPdf.innerHTML = '';
+          return;
+        }
+
+        if (daftarPesan.length === 1) {
+          dom.pesanValidasiPdf.innerHTML = `<p class="font-medium">${escapeHtml(daftarPesan[0])}</p>`;
+        } else {
+          const items = daftarPesan.map((msg) => `<li>${escapeHtml(msg)}</li>`).join('');
+          dom.pesanValidasiPdf.innerHTML = `
+            <p class="font-semibold mb-1">Beberapa file tidak dapat diproses:</p>
+            <ul class="list-disc pl-5 space-y-0.5">${items}</ul>
+          `;
+        }
+        dom.pesanValidasiPdf.classList.remove('hidden');
+      }
+
+      // Menghitung rekap jumlah tugas desain per bulan dan jumlah item "Baru" untuk satu anggota
+      function hitungRekapAnggota(namaAnggota) {
+        const tugasAnggota = state.designTasks.filter((item) => item.anggota === namaAnggota);
+        const totalDesain = tugasAnggota.length;
+        const jumlahBaru = tugasAnggota.filter((item) => Boolean(item.isBaru)).length;
+
+        const perBulan = DAFTAR_BULAN.map((b) => ({
+          ...b,
+          jumlah: tugasAnggota.filter((item) => item.bulan === b.kode).length,
+        }));
+
+        const bulanSorotan = perBulan[perBulan.length - 1] || { label: 'Bulan Ini', jumlah: 0 };
+
+        return {
+          totalDesain,
+          jumlahBaru,
+          perBulan,
+          bulanSorotan,
+        };
+      }
+
+      // Merender tampilan rekap bulanan, tab, dan indikator "Baru" secara dinamis untuk seluruh anggota
+      function renderRekapPerAnggota() {
+        renderDropdownAnggota();
+
+        // Render kartu ringkasan per anggota
+        dom.gridKartuAnggota.innerHTML = state.members
+          .map((member, idx) => {
+            const rekap = hitungRekapAnggota(member.nama);
+            const tema = getTemaAnggota(member.nama);
+            const isFokus = state.filterAnggota === member.nama;
+            const ringClass = isFokus ? `ring-2 ${tema.ring}` : '';
+            const btnClass = isFokus
+              ? `px-3 py-1.5 rounded-xl text-xs font-semibold border bg-blue-600 text-white border-blue-600 transition`
+              : `px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition`;
+
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4 transition ${ringClass}">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl ${tema.bg} text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                      ${escapeHtml(buatInisial(member.nama))}
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-base font-bold text-slate-900">Anggota ${idx + 1}: ${escapeHtml(member.nama)}</h3>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${tema.badge}">
+                          ${rekap.jumlahBaru} Baru
+                        </span>
+                      </div>
+                      <p class="text-xs text-slate-500">${escapeHtml(member.peran)}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-pilih-anggota="${escapeHtml(member.nama)}"
+                    class="btn-pilih-anggota ${btnClass}"
+                  >
+                    Fokus Anggota ${idx + 1}
+                  </button>
+                  <button
+                    type="button"
+                    data-edit-anggota="${escapeHtml(member.nama)}"
+                    class="btn-edit-anggota px-3 py-1.5 rounded-xl text-xs font-semibold border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 transition"
+                    title="Ubah nama atau peran anggota"
+                  >
+                    Edit
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Tugas Desain</p>
+                    <p class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">${rekap.totalDesain} Desain</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Masuk ${escapeHtml(rekap.bulanSorotan.label)}</p>
+                    <p class="text-lg sm:text-xl font-bold ${tema.text} mt-0.5">${rekap.bulanSorotan.jumlah} Desain</p>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-xs font-semibold text-slate-700">Jumlah Desain Masuk Per Bulan (Klik bulan untuk memfilter):</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    ${buatHtmlRekapBulan(rekap.perBulan, tema.pill)}
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        // Render tab filter anggota dinamis
+        const tabSemuaAktif = state.filterAnggota === 'ALL';
+        const tabsHtml = [
+          `<button
+            type="button"
+            role="tab"
+            data-tab-anggota="ALL"
+            aria-selected="${tabSemuaAktif ? 'true' : 'false'}"
+            class="tab-anggota px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 transition ${
+              tabSemuaAktif
+                ? 'border-blue-600 text-blue-700 bg-blue-50/50'
+                : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }"
+          >Semua Anggota (${state.members.length})</button>`,
+          ...state.members.map((m, idx) => {
+            const aktif = state.filterAnggota === m.nama;
+            return `<button
+              type="button"
+              role="tab"
+              data-tab-anggota="${escapeHtml(m.nama)}"
+              aria-selected="${aktif ? 'true' : 'false'}"
+              class="tab-anggota px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 transition ${
+                aktif
+                  ? 'border-blue-600 text-blue-700 bg-blue-50/50'
+                  : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              }"
+            >Anggota ${idx + 1}: ${escapeHtml(m.nama)}</button>`;
+          }),
+        ].join('');
+        dom.tablistAnggota.innerHTML = tabsHtml;
+
+        // Bind event klik tab, tombol fokus anggota & tombol bulan cepat
+        Array.from(document.querySelectorAll('.tab-anggota')).forEach((tab) => {
+          tab.addEventListener('click', () => {
+            setFilterAnggota(tab.getAttribute('data-tab-anggota'));
+          });
+        });
+
+        Array.from(document.querySelectorAll('.btn-pilih-anggota')).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setFilterAnggota(btn.getAttribute('data-pilih-anggota'));
+          });
+        });
+
+        Array.from(document.querySelectorAll('.btn-edit-anggota')).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bukaModalEditAnggota(btn.getAttribute('data-edit-anggota'));
+          });
+        });
+
+        Array.from(document.querySelectorAll('.btn-bulan-cepat')).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const bulanKlik = btn.getAttribute('data-filter-bulan-cepat');
+            state.filterBulan = state.filterBulan === bulanKlik ? 'ALL' : bulanKlik;
+            dom.filterBulan.value = state.filterBulan;
+            renderPembagianDesain();
+          });
+        });
+      }
+
+      // Menyaring tugas desain berdasarkan anggota, kata kunci, bulan, jenis desain, dan status otomatis
+      function getFilteredDesignTasks() {
+        const keyword = state.filterKataKunci.trim().toLowerCase();
+
+        return state.designTasks.filter((item) => {
+          const evalStatus = evaluasiStatusOtomatis(item.targetEstimasi, item.tanggalSelesai, item.isSelesaiCeklis);
+
+          const cocokAnggota =
+            state.filterAnggota === 'ALL' || item.anggota === state.filterAnggota;
+          const cocokBulan =
+            state.filterBulan === 'ALL' || item.bulan === state.filterBulan;
+          const cocokKategori =
+            state.filterKategori === 'ALL' || item.kategori === state.filterKategori;
+          const cocokStatus =
+            state.filterStatus === 'ALL' || evalStatus.status === state.filterStatus;
+
+          const cocokKataKunci =
+            keyword === '' ||
+            item.id.toLowerCase().includes(keyword) ||
+            item.anggota.toLowerCase().includes(keyword) ||
+            item.judul.toLowerCase().includes(keyword) ||
+            item.catatan.toLowerCase().includes(keyword) ||
+            item.kategori.toLowerCase().includes(keyword) ||
+            (item.alasanTerlambat || '').toLowerCase().includes(keyword) ||
+            evalStatus.status.toLowerCase().includes(keyword) ||
+            (item.isBaru && 'baru'.includes(keyword));
+
+          return cocokAnggota && cocokBulan && cocokKategori && cocokStatus && cocokKataKunci;
+        });
+      }
+
+      // Merender kartu metrik, rekap anggota, dan tabel pembagian desain
+      function renderPembagianDesain() {
+        try {
+          renderRekapPerAnggota();
+
+          const filtered = getFilteredDesignTasks();
+          const totalSemua = state.designTasks.length;
+          const jumlahBaruTampil = filtered.filter((r) => Boolean(r.isBaru)).length;
+
+          const jumlahSelesai = filtered.filter(
+            (r) => evaluasiStatusOtomatis(r.targetEstimasi, r.tanggalSelesai, r.isSelesaiCeklis).status === 'Selesai'
+          ).length;
+          const jumlahMelewatiEstimasi = filtered.filter(
+            (r) =>
+              evaluasiStatusOtomatis(r.targetEstimasi, r.tanggalSelesai, r.isSelesaiCeklis).status ===
+              'Melewati Estimasi'
+          ).length;
+          const jumlahBelumSelesai = filtered.length - jumlahSelesai - jumlahMelewatiEstimasi;
+
+          dom.metrikTotalDesain.textContent = String(filtered.length);
+          dom.metrikSemuaDesain.textContent = String(totalSemua);
+          dom.metrikDesainBaru.textContent = String(jumlahBaruTampil);
+          dom.metrikKetBaru.textContent =
+            state.filterAnggota === 'ALL'
+              ? 'Tugas desain bertanda Baru pada filter aktif'
+              : `Tugas desain Baru milik ${state.filterAnggota}`;
+          dom.metrikDesainSelesai.textContent = `${jumlahSelesai} Selesai`;
+          dom.metrikRincianEstimasi.textContent = `${jumlahMelewatiEstimasi} Melewati Estimasi • ${jumlahBelumSelesai} Berjalan/Lewat Est.`;
+
+          if (filtered.length === 0) {
+            dom.tbodyDesain.innerHTML = '';
+            dom.stateDesainKosong.classList.remove('hidden');
+            return;
+          }
+
+          dom.stateDesainKosong.classList.add('hidden');
+          dom.tbodyDesain.innerHTML = filtered
+            .map((row) => {
+              const badgeBaruHtml = row.isBaru
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white shadow-2xs shrink-0">Baru</span>`
+                : '';
+
+              const anggotaBadgeClass =
+                row.anggota === 'Rani Kusuma'
+                  ? 'bg-blue-50 text-blue-700 border-blue-200'
+                  : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+
+              const evalStatus = evaluasiStatusOtomatis(row.targetEstimasi, row.tanggalSelesai, row.isSelesaiCeklis);
+
+              // Sorotan merah pada kolom Target Estimasi Selesai bila belum diceklis & sudah melewati jatuh tempo
+              const boxTargetClass = evalStatus.isLewatBelumCeklis
+                ? 'bg-rose-50 border-rose-300 ring-1 ring-rose-200'
+                : 'bg-blue-50/70 border-blue-100';
+              const labelTargetClass = evalStatus.isLewatBelumCeklis
+                ? 'text-rose-700'
+                : 'text-blue-700';
+              const teksTargetClass = evalStatus.isLewatBelumCeklis
+                ? 'text-rose-700'
+                : 'text-slate-900';
+              const labelTargetText = evalStatus.isLewatBelumCeklis
+                ? 'Target Estimasi (Jatuh Tempo!)'
+                : 'Target Estimasi';
+
+              const inputAlasanHtml = evalStatus.perluAlasan
+                ? `
+                  <div class="mt-2">
+                    <label for="alasan-${escapeHtml(row.id)}" class="block text-[10px] font-semibold text-rose-700 mb-1">
+                      Alasan Terlambat:
+                    </label>
+                    <input
+                      type="text"
+                      id="alasan-${escapeHtml(row.id)}"
+                      data-id-tugas="${escapeHtml(row.id)}"
+                      value="${escapeHtml(row.alasanTerlambat || '')}"
+                      placeholder="Tulis alasan keterlambatan..."
+                      class="input-alasan-terlambat w-full px-2.5 py-1.5 rounded-lg bg-rose-50/60 border border-rose-200 text-xs text-slate-800 placeholder-rose-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-400"
+                    />
+                  </div>
+                `
+                : '';
+
+              return `
+              <tr class="hover:bg-slate-50/90 transition-colors align-top ${row.isSelesaiCeklis ? 'bg-emerald-50/20' : ''}">
+                <td class="py-3.5 px-4 sm:px-5 text-center whitespace-nowrap">
+                  <label class="inline-flex flex-col items-center gap-1 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      data-id-tugas="${escapeHtml(row.id)}"
+                      ${row.isSelesaiCeklis ? 'checked' : ''}
+                      aria-label="Ceklis selesai untuk ${escapeHtml(row.judul)}"
+                      class="ceklis-selesai-desain w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    />
+                    <span class="text-[10px] font-semibold ${row.isSelesaiCeklis ? 'text-emerald-700' : 'text-slate-400'}">
+                      ${row.isSelesaiCeklis ? 'Selesai' : 'Belum'}
+                    </span>
+                  </label>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs font-semibold text-slate-600 whitespace-nowrap">
+                  ${escapeHtml(row.id)}
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${anggotaBadgeClass}">
+                    ${escapeHtml(row.anggota)}
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 min-w-[220px]">
+                  <div class="flex items-center flex-wrap gap-2">
+                    <span class="font-medium ${row.isSelesaiCeklis ? 'line-through text-slate-500' : 'text-slate-900'}">${escapeHtml(row.judul)}</span>
+                    ${badgeBaruHtml}
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                  <div class="space-y-1">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">
+                      ${escapeHtml(row.kategori)}
+                    </span>
+                    <p class="text-xs text-slate-500">${escapeHtml(formatLabelBulan(row.bulan))}</p>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap min-w-[185px]">
+                  <div class="rounded-xl border px-2.5 py-2 ${boxTargetClass}">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider ${labelTargetClass}">${labelTargetText}</p>
+                    <p class="text-xs font-bold mt-0.5 ${teksTargetClass}">${escapeHtml(formatTanggalWaktu(row.targetEstimasi))}</p>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 min-w-[215px]">
+                  <label for="tgl-selesai-${escapeHtml(row.id)}" class="sr-only">
+                    Tanggal Selesai Dibuat untuk ${escapeHtml(row.judul)}
+                  </label>
+                  <input
+                    type="datetime-local"
+                    id="tgl-selesai-${escapeHtml(row.id)}"
+                    data-id-tugas="${escapeHtml(row.id)}"
+                    value="${escapeHtml(row.tanggalSelesai || '')}"
+                    class="input-tanggal-selesai w-full px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">
+                    ${row.tanggalSelesai ? `Selesai: ${escapeHtml(formatTanggalWaktu(row.tanggalSelesai))}` : 'Belum diinput'}
+                  </p>
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 min-w-[215px]" aria-live="polite">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${evalStatus.badgeClass}">
+                    ${escapeHtml(evalStatus.status)}
+                  </span>
+                  <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(evalStatus.detail)}</p>
+                  ${inputAlasanHtml}
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 text-xs text-slate-600 min-w-[180px]">
+                  ${escapeHtml(row.catatan)}
+                </td>
+                <td class="py-3.5 px-4 sm:px-5 text-center whitespace-nowrap">
+                  <button
+                    type="button"
+                    data-hapus-tugas="${escapeHtml(row.id)}"
+                    class="btn-hapus-tugas inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition"
+                    title="Hapus tugas desain ${escapeHtml(row.id)}"
+                  >
+                    Hapus
+                  </button>
+                </td>
+              </tr>
+            `;
+            })
+            .join('');
+
+          // Bind tombol hapus tugas desain per baris
+          Array.from(document.querySelectorAll('.btn-hapus-tugas')).forEach((btn) => {
+            btn.addEventListener('click', () => {
+              hapusTugasDesain(btn.getAttribute('data-hapus-tugas'));
+            });
+          });
+
+          // Bind perubahan ceklis selesai per baris
+          Array.from(document.querySelectorAll('.ceklis-selesai-desain')).forEach((checkboxEl) => {
+            checkboxEl.addEventListener('change', (e) => {
+              const idTugas = e.target.getAttribute('data-id-tugas');
+              const checked = e.target.checked;
+              const tugas = state.designTasks.find((t) => t.id === idTugas);
+              if (!tugas) return;
+
+              tugas.isSelesaiCeklis = checked;
+              if (checked && !tugas.tanggalSelesai) {
+                tugas.tanggalSelesai = toDateTimeLocalString(new Date());
+              } else if (!checked) {
+                tugas.tanggalSelesai = '';
+              }
+
+              const statusBaru = evaluasiStatusOtomatis(tugas.targetEstimasi, tugas.tanggalSelesai, tugas.isSelesaiCeklis);
+              renderPembagianDesain();
+              catatRiwayat(
+                checked ? 'Ceklis Selesai' : 'Batal Ceklis',
+                `Tugas ${tugas.id} (${tugas.judul}) milik ${tugas.anggota} ${checked ? `diceklis selesai (${statusBaru.status})` : 'dibatalkan ceklis selesainya'}.`,
+                checked ? (statusBaru.status === 'Melewati Estimasi' ? 'peringatan' : 'sukses') : 'info'
+              );
+              tampilkanNotifikasi(
+                checked
+                  ? `Tugas ${tugas.id} diceklis selesai (${statusBaru.status}).`
+                  : `Ceklis selesai ${tugas.id} dibatalkan.`,
+                checked ? (statusBaru.status === 'Melewati Estimasi' ? 'error' : 'sukses') : 'info'
+              );
+            });
+          });
+
+          // Bind input alasan keterlambatan per baris
+          Array.from(document.querySelectorAll('.input-alasan-terlambat')).forEach((inputEl) => {
+            inputEl.addEventListener('change', (e) => {
+              const idTugas = e.target.getAttribute('data-id-tugas');
+              const tugas = state.designTasks.find((t) => t.id === idTugas);
+              if (!tugas) return;
+
+              tugas.alasanTerlambat = e.target.value.trim();
+              if (tugas.alasanTerlambat) {
+                catatRiwayat(
+                  'Alasan Terlambat',
+                  `Alasan terlambat untuk ${tugas.id} (${tugas.anggota}): "${tugas.alasanTerlambat}".`,
+                  'peringatan'
+                );
+                tampilkanNotifikasi(`Alasan terlambat untuk ${tugas.id} tersimpan.`, 'info');
+              }
+            });
+          });
+
+          // Bind perubahan input "Tanggal Selesai Dibuat" per baris untuk evaluasi status otomatis real-time
+          Array.from(document.querySelectorAll('.input-tanggal-selesai')).forEach((inputEl) => {
+            inputEl.addEventListener('change', (e) => {
+              const idTugas = e.target.getAttribute('data-id-tugas');
+              const nilaiBaru = e.target.value;
+              const tugas = state.designTasks.find((t) => t.id === idTugas);
+              if (!tugas) return;
+
+              tugas.tanggalSelesai = nilaiBaru;
+              tugas.isSelesaiCeklis = Boolean(nilaiBaru);
+              const statusBaru = evaluasiStatusOtomatis(tugas.targetEstimasi, tugas.tanggalSelesai, tugas.isSelesaiCeklis);
+              renderPembagianDesain();
+              catatRiwayat(
+                'Update Tanggal Selesai',
+                `Tanggal selesai ${tugas.id} (${tugas.anggota}) diubah menjadi ${nilaiBaru ? formatTanggalWaktu(nilaiBaru) : 'kosong'} • Status: ${statusBaru.status}.`,
+                statusBaru.status === 'Melewati Estimasi' ? 'peringatan' : 'sukses'
+              );
+              tampilkanNotifikasi(
+                `Status ${tugas.id} otomatis menjadi "${statusBaru.status}".`,
+                statusBaru.status === 'Melewati Estimasi' ? 'error' : 'sukses'
+              );
+            });
+          });
+        } catch (err) {
+          console.error('Gagal merender bagian pembagian desain:', err);
+        }
+      }
+
+      // Menambahkan data pembagian desain baru dengan Target Estimasi Selesai wajib dan evaluasi status otomatis
+      function tambahTugasDesainBaru(e) {
+        e.preventDefault();
+
+        const anggota = dom.inputAnggotaDesain.value;
+        const judul = dom.inputJudulDesain.value.trim();
+        const kategori = dom.inputKategoriDesain.value;
+        const bulan = dom.inputBulanDesain.value;
+        const targetEstimasi = dom.inputTargetEstimasi.value;
+        const tanggalSelesai = dom.inputTanggalSelesaiForm.value;
+        const catatan = dom.inputCatatanDesain.value.trim() || 'Brief desain baru';
+        const tandaiBaru = true; // Selalu menandai entri yang baru ditambahkan sebagai "Baru"
+
+        if (!judul) {
+          tampilkanNotifikasi('Judul tugas desain wajib diisi.', 'error');
+          return;
+        }
+
+        if (!targetEstimasi) {
+          tampilkanNotifikasi('Target estimasi selesai wajib diisi sebelum menyimpan.', 'error');
+          dom.inputTargetEstimasi.focus();
+          return;
+        }
+
+        const prefix = anggota === 'Rani Kusuma' ? 'DSN-1' : 'DSN-2';
+        const nomorUrut = Math.floor(100 + Math.random() * 899);
+        const idBaru = `${prefix}${nomorUrut}`;
+
+        state.designTasks.unshift({
+          id: idBaru,
+          anggota,
+          judul,
+          kategori,
+          bulan,
+          targetEstimasi,
+          tanggalSelesai,
+          catatan,
+          isBaru: tandaiBaru,
+          isSelesaiCeklis: Boolean(tanggalSelesai),
+          alasanTerlambat: '',
+        });
+
+        const statusTerbentuk = evaluasiStatusOtomatis(targetEstimasi, tanggalSelesai);
+
+        dom.inputJudulDesain.value = '';
+        dom.inputTanggalSelesaiForm.value = '';
+        updatePreviewStatusForm();
+        dom.panelTambahDesain.classList.add('hidden');
+
+        renderPembagianDesain();
+        catatRiwayat(
+          'Tugas Desain Baru',
+          `Menambahkan ${idBaru} "${judul}" untuk ${anggota} (Target: ${formatTanggalWaktu(targetEstimasi)}, Status: ${statusTerbentuk.status}).`,
+          'sukses'
+        );
+        tampilkanNotifikasi(
+          `Tugas "${judul}" ditambahkan ke ${anggota} • Status: ${statusTerbentuk.status}.`,
+          'sukses'
+        );
+      }
+
+      // Memvalidasi dan memproses daftar FileList dari input atau drag-and-drop untuk anggota terpilih
+      function prosesFilePdf(fileList) {
+        if (!fileList || fileList.length === 0) return;
+
+        const anggotaPenerima = state.anggotaPdfTarget;
+        const pesanError = [];
+        let jumlahBerhasil = 0;
+
+        Array.from(fileList).forEach((file) => {
+          const namaLower = (file.name || '').toLowerCase();
+          const punyaEkstensiPdf = namaLower.endsWith('.pdf');
+          const punyaTipePdf = file.type === 'application/pdf';
+
+          // Validasi format khusus .pdf
+          if (!punyaEkstensiPdf || (!punyaTipePdf && file.type !== '')) {
+            pesanError.push(`"${file.name}" ditolak — hanya berkas berformat .pdf yang diperbolehkan.`);
+            return;
+          }
+
+          // Validasi ukuran berkas
+          if (file.size <= 0) {
+            pesanError.push(`"${file.name}" ditolak — berkas kosong (0 byte).`);
+            return;
+          }
+
+          if (file.size > MAX_PDF_BYTES) {
+            pesanError.push(
+              `"${file.name}" ditolak — ukuran (${formatUkuranFile(file.size)}) melebihi batas 15 MB.`
+            );
+            return;
+          }
+
+          try {
+            const objectUrl = URL.createObjectURL(file);
+            const idUnik = `PDF-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+            state.pdfFiles.unshift({
+              id: idUnik,
+              anggota: anggotaPenerima,
+              nama: file.name,
+              ukuran: file.size,
+              tanggalUnggah: formatTanggalUnggah(new Date()),
+              objectUrl,
+              isBaru: true,
+            });
+
+            jumlahBerhasil += 1;
+          } catch (err) {
+            console.error('Gagal membuat object URL:', err);
+            pesanError.push(`"${file.name}" gagal dimuat ke memori sesi.`);
+          }
+        });
+
+        setPesanValidasi(pesanError);
+        renderDaftarPdf();
+
+        if (jumlahBerhasil > 0) {
+          catatRiwayat('Unggah PDF', `Mengunggah ${jumlahBerhasil} berkas PDF baru untuk ${anggotaPenerima}.`, 'sukses');
+          tampilkanNotifikasi(
+            `${jumlahBerhasil} berkas PDF baru ditambahkan untuk ${anggotaPenerima}.`,
+            'sukses'
+          );
+        } else if (pesanError.length > 0) {
+          tampilkanNotifikasi('Periksa validasi berkas PDF yang diunggah.', 'error');
+        }
+      }
+
+      // Merender satu item baris PDF untuk daftar masing-masing anggota
+      function buatHtmlItemPdf(fileItem) {
+        const badgeBaru = fileItem.isBaru
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600 text-white">Baru</span>`
+          : '';
+
+        return `
+          <li class="p-3.5 sm:px-4 bg-white hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <p class="text-sm font-semibold text-slate-900 truncate" title="${escapeHtml(fileItem.nama)}">
+                    ${escapeHtml(fileItem.nama)}
+                  </p>
+                  ${badgeBaru}
+                </div>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+                  <span class="font-medium text-slate-600">${formatUkuranFile(fileItem.ukuran)}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>Diunggah ${escapeHtml(fileItem.tanggalUnggah)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center flex-wrap sm:flex-nowrap gap-1.5 self-end sm:self-center shrink-0">
+              <button
+                type="button"
+                data-aksi="pratinjau"
+                data-id="${escapeHtml(fileItem.id)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/70 transition"
+              >
+                Lihat
+              </button>
+
+              <a
+                href="${escapeHtml(fileItem.objectUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
+              >
+                Tab
+              </a>
+
+              <a
+                href="${escapeHtml(fileItem.objectUrl)}"
+                download="${escapeHtml(fileItem.nama)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
+              >
+                Unduh
+              </a>
+
+              <button
+                type="button"
+                data-aksi="hapus"
+                data-id="${escapeHtml(fileItem.id)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition"
+              >
+                Hapus
+              </button>
+            </div>
+          </li>
+        `;
+      }
+
+      // Merender daftar berkas PDF secara dinamis untuk setiap anggota terdaftar
+      function renderDaftarPdf() {
+        try {
+          const jumlahPdf = state.pdfFiles.length;
+          const totalBytesPdf = state.pdfFiles.reduce((acc, f) => acc + (f.ukuran || 0), 0);
+
+          dom.metrikJumlahPdf.textContent = String(jumlahPdf);
+          dom.metrikUkuranPdf.textContent = `Total ukuran: ${formatUkuranFile(totalBytesPdf)}`;
+          dom.badgeJumlahPdf.textContent = `${jumlahPdf} Berkas`;
+
+          dom.containerDaftarPdfAnggota.innerHTML = state.members
+            .map((member, idx) => {
+              const tema = getTemaAnggota(member.nama);
+              const listPdf = state.pdfFiles.filter((f) => f.anggota === member.nama);
+
+              const isiHtml =
+                listPdf.length === 0
+                  ? `<div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 py-6 px-4 text-center text-xs text-slate-500">
+                      Belum ada berkas PDF brief/referensi untuk ${escapeHtml(member.nama)} pada sesi ini.
+                    </div>`
+                  : `<ul class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 overflow-hidden">
+                      ${listPdf.map(buatHtmlItemPdf).join('')}
+                    </ul>`;
+
+              return `
+                <div class="p-4 sm:p-5 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full ${tema.dot}"></span>
+                      <h4 class="text-sm font-bold text-slate-900">Anggota ${idx + 1}: ${escapeHtml(member.nama)}</h4>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500">${listPdf.length} PDF</span>
+                  </div>
+                  ${isiHtml}
+                </div>
+              `;
+            })
+            .join('');
+
+          if (jumlahPdf === 0) {
+            dom.btnHapusSemuaPdf.classList.add('hidden');
+            dom.btnHapusSemuaPdf.classList.remove('inline-flex');
+          } else {
+            dom.btnHapusSemuaPdf.classList.remove('hidden');
+            dom.btnHapusSemuaPdf.classList.add('inline-flex');
+          }
+        } catch (err) {
+          console.error('Gagal merender daftar PDF:', err);
+        }
+      }
+
+      // Membuka modal pratinjau PDF menggunakan iframe + URL.createObjectURL
+      function bukaModalPratinjau(idPdf) {
+        const item = state.pdfFiles.find((f) => f.id === idPdf);
+        if (!item) {
+          tampilkanNotifikasi('Berkas PDF tidak ditemukan.', 'error');
+          return;
+        }
+
+        dom.modalJudul.textContent = item.nama;
+        dom.modalMeta.textContent = `${item.anggota} • ${formatUkuranFile(item.ukuran)} • Diunggah ${item.tanggalUnggah}`;
+        dom.modalBtnTabBaru.href = item.objectUrl;
+        dom.modalBtnUnduh.href = item.objectUrl;
+        dom.modalBtnUnduh.download = item.nama;
+        dom.iframePratinjau.src = item.objectUrl;
+
+        dom.modalPratinjau.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        dom.modalBtnTutup.focus();
+      }
+
+      // Menutup modal pratinjau dan membersihkan src iframe
+      function tutupModalPratinjau() {
+        dom.modalPratinjau.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        dom.iframePratinjau.src = 'about:blank';
+      }
+
+      // Menghapus satu file PDF berdasarkan id dan mencabut URL.createObjectURL
+      function hapusFilePdf(idPdf) {
+        const index = state.pdfFiles.findIndex((f) => f.id === idPdf);
+        if (index === -1) return;
+
+        const [dihapus] = state.pdfFiles.splice(index, 1);
+        if (dihapus && dihapus.objectUrl) {
+          URL.revokeObjectURL(dihapus.objectUrl);
+        }
+
+        if (!dom.modalPratinjau.classList.contains('hidden') && dom.modalJudul.textContent === dihapus.nama) {
+          tutupModalPratinjau();
+        }
+
+        renderDaftarPdf();
+        catatRiwayat('Hapus PDF', `Berkas "${dihapus.nama}" dihapus dari daftar ${dihapus.anggota}.`, 'peringatan');
+        tampilkanNotifikasi(`"${dihapus.nama}" dihapus dari daftar ${dihapus.anggota}.`, 'info');
+      }
+
+      // Menghapus seluruh file PDF di memori sesi
+      function hapusSemuaPdf() {
+        if (state.pdfFiles.length === 0) return;
+
+        const jumlahDihapus = state.pdfFiles.length;
+        state.pdfFiles.forEach((f) => {
+          if (f.objectUrl) {
+            URL.revokeObjectURL(f.objectUrl);
+          }
+        });
+        state.pdfFiles = [];
+
+        if (!dom.modalPratinjau.classList.contains('hidden')) {
+          tutupModalPratinjau();
+        }
+
+        setPesanValidasi([]);
+        renderDaftarPdf();
+        catatRiwayat('Hapus Semua PDF', `Seluruh ${jumlahDihapus} berkas PDF sesi telah dihapus.`, 'peringatan');
+        tampilkanNotifikasi('Seluruh berkas PDF sesi telah dihapus.', 'info');
+      }
+
+      // Mengubah filter anggota aktif dan menyinkronkan target unggah PDF jika memilih anggota spesifik
+      function setFilterAnggota(namaAnggota) {
+        state.filterAnggota = namaAnggota;
+        if (namaAnggota !== 'ALL' && state.members.some((m) => m.nama === namaAnggota)) {
+          state.anggotaPdfTarget = namaAnggota;
+          dom.selectAnggotaPdf.value = namaAnggota;
+          dom.labelTargetPdf.textContent = namaAnggota;
+        }
+        renderPembagianDesain();
+      }
+
+      // Mendaftarkan event listener interaktif
+      function bindEvents() {
+        // Toggle form tambah anggota baru (Admin)
+        dom.btnToggleFormAnggota.addEventListener('click', () => {
+          dom.panelTambahAnggota.classList.toggle('hidden');
+          if (!dom.panelTambahAnggota.classList.contains('hidden')) {
+            dom.inputNamaAnggotaBaru.focus();
+          }
+        });
+
+        dom.btnTutupFormAnggota.addEventListener('click', () => {
+          dom.panelTambahAnggota.classList.add('hidden');
+        });
+
+        dom.btnBatalFormAnggota.addEventListener('click', () => {
+          dom.panelTambahAnggota.classList.add('hidden');
+        });
+
+        dom.formTambahAnggota.addEventListener('submit', tambahAnggotaBaru);
+
+        // Toggle form input pembagian desain baru
+        dom.btnToggleFormDesain.addEventListener('click', () => {
+          dom.panelTambahDesain.classList.toggle('hidden');
+          if (!dom.panelTambahDesain.classList.contains('hidden')) {
+            dom.inputJudulDesain.focus();
+          }
+        });
+
+        dom.btnTutupFormDesain.addEventListener('click', () => {
+          dom.panelTambahDesain.classList.add('hidden');
+        });
+
+        dom.btnBatalFormDesain.addEventListener('click', () => {
+          dom.panelTambahDesain.classList.add('hidden');
+        });
+
+        dom.formTambahDesain.addEventListener('submit', tambahTugasDesainBaru);
+        dom.inputTargetEstimasi.addEventListener('change', updatePreviewStatusForm);
+        dom.inputTanggalSelesaiForm.addEventListener('change', updatePreviewStatusForm);
+        // Delegasi klik pada daftar file PDF dinamis (Pratinjau & Hapus)
+        dom.containerDaftarPdfAnggota.addEventListener('click', (e) => {
+          const tombol = e.target.closest('button[data-aksi]');
+          if (!tombol) return;
+
+          const aksi = tombol.getAttribute('data-aksi');
+          const idPdf = tombol.getAttribute('data-id');
+
+          if (aksi === 'pratinjau') {
+            bukaModalPratinjau(idPdf);
+          } else if (aksi === 'hapus') {
+            hapusFilePdf(idPdf);
+          }
+        });
+
+        dom.btnHapusSemuaPdf.addEventListener('click', hapusSemuaPdf);
+
+        // Filter pembagian desain interaktif
+        dom.inputPencarian.addEventListener('input', (e) => {
+          state.filterKataKunci = e.target.value;
+          renderPembagianDesain();
+        });
+
+        dom.filterBulan.addEventListener('change', (e) => {
+          state.filterBulan = e.target.value;
+          renderPembagianDesain();
+        });
+
+        dom.filterKategori.addEventListener('change', (e) => {
+          state.filterKategori = e.target.value;
+          renderPembagianDesain();
+        });
+
+        dom.filterStatus.addEventListener('change', (e) => {
+          state.filterStatus = e.target.value;
+          renderPembagianDesain();
+        });
+
+        dom.btnResetFilter.addEventListener('click', () => {
+          state.filterAnggota = 'ALL';
+          state.filterKataKunci = '';
+          state.filterBulan = 'ALL';
+          state.filterKategori = 'ALL';
+          state.filterStatus = 'ALL';
+          dom.inputPencarian.value = '';
+          dom.filterBulan.value = 'ALL';
+          dom.filterKategori.value = 'ALL';
+          dom.filterStatus.value = 'ALL';
+          renderPembagianDesain();
+          tampilkanNotifikasi('Filter pembagian desain telah direset.', 'info');
+        });
+
+        // Pemilihan anggota penerima PDF
+        dom.selectAnggotaPdf.addEventListener('change', (e) => {
+          state.anggotaPdfTarget = e.target.value;
+          dom.labelTargetPdf.textContent = e.target.value;
+        });
+
+        // Tombol pilih file PDF & klik area dropzone
+        dom.btnPilihPdf.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dom.inputFilePdf.click();
+        });
+
+        dom.dropzonePdf.addEventListener('click', () => {
+          dom.inputFilePdf.click();
+        });
+
+        dom.dropzonePdf.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dom.inputFilePdf.click();
+          }
+        });
+
+        dom.inputFilePdf.addEventListener('change', (e) => {
+          prosesFilePdf(e.target.files);
+          e.target.value = '';
+        });
+
+        // Event Drag-and-Drop pada area dropzone
+        ['dragenter', 'dragover'].forEach((namaEvent) => {
+          dom.dropzonePdf.addEventListener(namaEvent, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dom.dropzonePdf.classList.add('border-blue-500', 'bg-blue-50/70');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((namaEvent) => {
+          dom.dropzonePdf.addEventListener(namaEvent, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dom.dropzonePdf.classList.remove('border-blue-500', 'bg-blue-50/70');
+          });
+        });
+
+        dom.dropzonePdf.addEventListener('drop', (e) => {
+          const files = e.dataTransfer ? e.dataTransfer.files : null;
+          prosesFilePdf(files);
+        });
+
+        // Kontrol tutup modal pratinjau
+        dom.modalBtnTutup.addEventListener('click', tutupModalPratinjau);
+        dom.modalPratinjau.addEventListener('click', (e) => {
+          if (e.target === dom.modalPratinjau) {
+            tutupModalPratinjau();
+          }
+        });
+
+        // Kontrol modal edit nama & peran anggota
+        dom.formEditAnggota.addEventListener('submit', simpanEditAnggota);
+        dom.btnTutupModalEditAnggota.addEventListener('click', tutupModalEditAnggota);
+        dom.btnBatalEditAnggota.addEventListener('click', tutupModalEditAnggota);
+        dom.modalEditAnggota.addEventListener('click', (e) => {
+          if (e.target === dom.modalEditAnggota) {
+            tutupModalEditAnggota();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!dom.modalPratinjau.classList.contains('hidden')) {
+              tutupModalPratinjau();
+            }
+            if (!dom.modalEditAnggota.classList.contains('hidden')) {
+              tutupModalEditAnggota();
+            }
+          }
+        });
+
+        // Bersihkan seluruh object URL saat halaman ditutup
+        window.addEventListener('beforeunload', () => {
+          state.pdfFiles.forEach((f) => {
+            if (f.objectUrl) URL.revokeObjectURL(f.objectUrl);
+          });
+        });
+      }
+
+      // Inisialisasi awal aplikasi
+      bindEvents();
+      updatePreviewStatusForm();
+      renderPembagianDesain();
+      renderDaftarPdf();
+      renderRiwayat();
+    })();
+  </script>
+</body>
+</html>
