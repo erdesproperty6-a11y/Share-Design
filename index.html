@@ -2412,5 +2412,23 @@
       renderRiwayat();
     })();
   </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBELzgRpu_-meByKx-KEonLSRsstLisJGw",
+      authDomain: "share-design-737a3.firebaseapp.com",
+      projectId: "share-design-737a3",
+      storageBucket: "share-design-737a3.firebasestorage.app",
+      messagingSenderId: "566009331230",
+      appId: "1:566009331230:web:86fed088f0663d08e3b80f",
+      measurementId: "G-MY7J4T8PJG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    window.shareDesignFirebase = { app, db, doc, getDoc, setDoc };
+  </script>
 </body>
 </html>
